@@ -1,73 +1,144 @@
-# Welcome to your Lovable project
+# Welcome to DevTool.js
 
-## Project info
+## Project Info
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+GitHub URL: https://github.com/Uditthkaur/DevTool.js
 
-## How can I edit this code?
+DevTool.js is a lightweight developer tool plugin that allows you to inspect webpage elements in real-time. Hover over elements to see tag, classes, dimensions, styles, events, and more in a floating overlay.
 
-There are several ways of editing your application.
+---
 
-**Use Lovable**
+## Prerequisites
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+- Node.js (v18+ recommended)
+- npm (comes with Node.js)
+- Git (optional)
 
-Changes made via Lovable will be committed automatically to this repo.
+Check installation:
 
-**Use your preferred IDE**
+node -v
+npm -v
+git --version
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+---
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## Setup & Installation
 
-Follow these steps:
+1. Clone the repository
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+git clone https://github.com/Uditthkaur/DevTool.js.git
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+2. Navigate to the project folder
 
-# Step 3: Install the necessary dependencies.
-npm i
+cd dev-inspect-overlay
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+3. Install dependencies
+
+npm install
+
+4. Start the development server
+
 npm run dev
-```
 
-**Edit a file directly in GitHub**
+- Opens a live preview (Vite server)  
+- Hover over elements to see the DevTool overlay in action
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+---
 
-**Use GitHub Codespaces**
+## How to Use DevTool.js
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+### 1. Install via npm (recommended)
 
-## What technologies are used for this project?
+npm install devtool-js
 
-This project is built with:
+### 2. Import and start DevTool.js in your project
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+import DevLens from "devtool-js"
 
-## How can I deploy this project?
+DevLens.start({
+  highlightColor: "#00ffcc",    // optional: customize border color
+  overlayPosition: "cursor"     // optional: 'cursor' or 'top-right'
+})
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+- This will activate the DevTool overlay on your project
+- You can configure the highlightColor and overlayPosition options
 
-## Can I connect a custom domain to my Lovable project?
+---
 
-Yes, you can!
+### 3. Using direct script (plain JS / HTML)
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+Include the dist JS file:
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+<script type="module" src="dist/index.js"></script>
+<script type="module">
+  import DevLens from './dist/index.js'
+  DevLens.start()
+</script>
+
+---
+
+## Configuration Options
+
+Option             | Default       | Description
+-------------------|---------------|-------------
+highlightColor      | #00ffcc       | Border color for hovered element
+overlayPosition     | cursor        | Overlay position: cursor or top-right
+
+---
+
+## Recommended React + TypeScript Example
+
+App.tsx:
+
+import React, { useEffect } from "react"
+import DevLens from "devtool-js"
+
+function App() {
+  useEffect(() => {
+    DevLens.start({
+      highlightColor: "#ff00aa",
+      overlayPosition: "cursor"
+    })
+  }, [])
+
+  return (
+    <div>
+      <h1>Hello DevTool.js 🚀</h1>
+      <button>Hover me</button>
+      <p>Try hovering over elements to see overlay info panel.</p>
+    </div>
+  )
+}
+
+export default App
+
+> Always use useEffect to ensure overlay activates after DOM is ready
+
+---
+
+## Deployment
+
+- Build production-ready JS:
+
+npm run build
+
+- Use the dist folder in your project or host online
+
+---
+
+## Contribution
+
+- Feel free to fork, star, and submit pull requests  
+- Report issues or suggest features via GitHub Issues  
+
+---
+
+## Tips
+
+- Works on React, TypeScript, or plain HTML/JS projects  
+- Customize highlightColor for better visibility  
+- Overlay does not interfere with normal page functionality  
+
+---
+
+Enjoy DevTool.js — Inspect your DOM like a pro!
